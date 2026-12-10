@@ -1,0 +1,29 @@
+{
+  "title": "Lower bounds for Property B at uniformities five, six and seven",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "publisher": "Zenodo",
+  "publication_date": "2026-12-11",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "<p>Let m(k) be the least number of edges in a k-uniform hypergraph without a proper two-coloring. We prove m(5) &ge; 35, m(6) &ge; 69, and m(7) &ge; 140. In a putative counterexample, a balanced coloring with a unique monochromatic edge imposes two simultaneous restrictions on the petals at a vertex of that edge. Bounds on disjointness in vertex links and a census of families of four-sets convert these restrictions into finite inequalities. We also show that every five-uniform hypergraph with at most 50 edges admitting a full vertex cycle has a proper two-coloring. A shared-core example gives exact conditional probabilities for overlapping greedy witnesses.</p>",
+  "keywords": [
+    "Property B",
+    "uniform hypergraphs",
+    "hypergraph two-coloring",
+    "extremal combinatorics",
+    "cyclic hypergraphs"
+  ]
+}

@@ -1,0 +1,833 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1.08in,right=1.08in,top=0.92in,bottom=0.94in,
+  headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,array}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{35,72,105}
+\usepackage[colorlinks=true,allcolors=linkblue,bookmarksnumbered=true,
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={Lower bounds for Property B at uniformities five, six and seven}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Property B at uniformities five, six and seven}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\symbf{1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cbin}[2]{\tbinom{#1}{#2}}
+\newcommand{\range}[2]{[#1,#2]_{\mathbb Z}}
+\newcommand{\roof}{\mathcal R}
+\title{\Large\bfseries Lower bounds for Property B\\ at uniformities five, six and seven}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(m(k)\) be the minimum number of edges in a \(k\)-uniform hypergraph
+with no proper two-coloring. We prove \(m(5)\ge35\), \(m(6)\ge69\), and
+\(m(7)\ge140\). In a putative counterexample, if a balanced coloring has
+just one monochromatic edge, flipping any of its vertices must produce a
+monochromatic edge of the other color. We bound the probability of this event by counting
+disjoint pairs in vertex links. At uniformity five, a census of families
+of four-sets also accounts for the colorings ruled out by uniqueness.
+The remaining inequalities are evaluated in exact arithmetic. Separately,
+we show that every cyclic five-uniform hypergraph with at most fifty
+edges has a proper two-coloring.
+\end{abstract}
+
+\section{Introduction}
+A hypergraph has \emph{Property B} if its vertices can be colored red and
+blue with both colors present on every edge. Write \(m(k)\) for the least
+number of distinct edges in a finite \(k\)-uniform hypergraph without
+Property B. The Fano plane attains \(m(3)=7\), and Östergård proved
+\(m(4)=23\) \cite{ostergard}. The next three values are open.
+
+\begin{theorem}\label{thm:main}
+Every five-uniform hypergraph with at most \(34\) edges, every six-uniform
+hypergraph with at most \(68\) edges, and every seven-uniform hypergraph
+with at most \(139\) edges has Property B. In particular,
+\[
+ m(5)\ge35,\qquad m(6)\ge69,\qquad m(7)\ge140.
+\]
+\end{theorem}
+
+Grill and Linzmayer \cite[Theorem~1]{grill} obtained the respective lower
+bounds \(32,64,128\) by counting critical positions in a random permutation
+at fixed order. Agarwal \cite{agarwal} raised the first bound to \(33\)
+with an exact locked-permutation certificate. Known constructions give the
+upper bounds \(51,147,421\), respectively \cite{aglave}.
+
+The expected number of monochromatic edges in a balanced cut can exceed
+one even when a proper coloring exists. Each additional defect on the same cut
+raises the expectation. We cap the count at two and ask what happens
+on a cut with a single defect. In a counterexample, changing one vertex of
+its sole monochromatic edge must create a different monochromatic edge.
+At the same vertex, any candidate already in the original color would
+violate uniqueness. Counting both conditions on one family of petals is
+particularly effective at uniformity five.
+
+Iordanis \cite{iordanis} studied generator cycle types on \(13\) through
+\(25\) vertices subject to a bound on the size of the search. For a single
+cycle on the entire vertex set we obtain a conclusion at every order.
+
+\begin{theorem}\label{thm:cyclic}
+Every five-uniform hypergraph with at most \(50\) edges that admits a
+cyclic permutation of all its vertices as an automorphism has Property B.
+\end{theorem}
+
+\section{A balanced cut and its single-edge witnesses}
+All hypergraphs below are simple. We put \(\binom uv=0\) unless
+\(0\le v\le u\), and write \(\range ab=\{a,a+1,\ldots,b\}\).
+First we reduce the number of vertices, following Goldberg and Russell
+\cite{goldberg} and Grill and Linzmayer \cite[Section~1]{grill}.
+
+\begin{lemma}\label{lem:quot}
+If a counterexample to Theorem~\ref{thm:main} exists with at most \(M\)
+edges at uniformity \(k\), one exists with exactly \(M\) edges in which
+every pair of vertices belongs to an edge. Its order \(n\) satisfies
+\begin{equation}\label{eq:order}
+ n\ge2k-1,\qquad nd_0\le kM,\qquad d_0=\ceil{(n-1)/(k-1)} .
+\end{equation}
+The three ranges are \(\range9{25}\), \(\range{11}{45}\), and
+\(\range{13}{74}\).
+\end{lemma}
+\begin{proof}
+Identify two vertices that lie in no common edge and remove duplicate
+edges. Every edge still has size \(k\), and a proper coloring of the
+quotient lifts by assigning the two vertices the same color. Iteration
+terminates with a hypergraph covering all pairs. For \(n\le2k-2\) two
+classes of size at most \(k-1\) suffice. For each of the three edge budgets,
+\(\binom{2k-1}{k}\ge M\), so one can add edges on the same vertices up to
+\(M\). The edges through any vertex cover the other \(n-1\) points in
+blocks of size \(k-1\), proving the degree bound. Substitution in
+\eqref{eq:order} gives the ranges since its left-hand product is increasing.
+\end{proof}
+
+\subsection{Sampling a family on one side of the cut}
+For integers \(0\le b\le N\), let \(X\) count the members of a family of
+\(d\) distinct \(\ell\)-sets contained in a uniform \(b\)-subset of an
+\(N\)-set. To bound the first two levels of \(X\), define
+\(U_c(N,b,\ell,d)=0\) if \(b<\ell\) or \(d=0\), and
+\(U_c(b,b,\ell,d)=\min(c,d)\) otherwise. At an earlier level write
+\((N-\ell)d=Nq+r\), \(0\le r<N\), and put
+\begin{equation}\label{eq:sampling}
+ U_c(N,b,\ell,d)=
+ \frac{(N-r)U_c(N-1,b,\ell,q)+rU_c(N-1,b,\ell,q+1)}{N}.
+\end{equation}
+Throughout, a term with coefficient zero may be omitted.
+\begin{lemma}\label{lem:sampling}
+For \(c=1,2\), \(\E\min(c,X)\le U_c(N,b,\ell,d)\).
+For fixed \(N,b,\ell,c\), the linear interpolation of \(U_c\) in \(d\)
+is nondecreasing and concave.
+\end{lemma}
+\begin{proof}
+The terminal function \(\min(c,d)\) has both properties. Formula
+\eqref{eq:sampling} evaluates the interpolated preceding function at
+\((N-\ell)d/N\). Restricting a concave nondecreasing function to the
+integers and joining successive values preserves both properties.
+Delete a uniform point and then sample \(b\) of the remaining points.
+The resulting set is uniform, and the mean number of surviving
+\(\ell\)-sets is \((N-\ell)d/N\). Conditional application of the bound
+at \(N-1\), followed by Jensen's inequality, gives \eqref{eq:sampling}.
+The zero and terminal cases hold directly.
+\end{proof}
+
+\subsection{Charging a unique monochromatic edge}
+Choose a uniform red class of size \(a=\lfloor n/2\rfloor\) and let the
+blue class have size \(b=n-a\). Write \(Z_R,Z_B\) for their monochromatic
+edge counts and \(Z=Z_R+Z_B\). If the hypergraph has no proper coloring,
+then \(Z\ge1\) for every cut. Consequently
+\begin{align}
+ 1&\le U_1(n,a,k,M)+U_1(n,b,k,M),\label{eq:first}\\
+ 2&=\E\min(2,Z)+\Prob(Z=1)\notag\\[-2pt]
+  &\le U_2(n,a,k,M)+U_2(n,b,k,M)+\Prob(Z=1).\label{eq:capped}
+\end{align}
+The last line uses \(\min(2,Z)\le\min(2,Z_R)+\min(2,Z_B)\).
+
+Fix an edge \(e\). For \(v\in e\) the \emph{candidate petals} are the
+sets \(f\smallsetminus\{v\}\) with \(f\cap e=\{v\}\). Denote their number by
+\(d_{ev}\), put \(t_e=\min_{v\in e}d_{ev}\), and choose a vertex
+attaining this minimum before drawing the coloring. Each \(f\ne e\)
+contributes to at most one \(d_{ev}\). Thus
+\[
+ T=\floor{(M-1)/k}\ \ge t_e,\qquad N_t=|\{e:t_e\ge t\}|.
+\]
+For \(N=n-k\), let \(V(N,s,d)\) bound the probability that, among \(d\)
+distinct \((k-1)\)-sets, at least one lies in a uniform \(s\)-set and none
+lies in its complement. We may use \(U_1(N,s,k-1,d)\). A sharper estimate
+will be given in Section~\ref{sec:petals}. Take the minimum of the available
+bounds and then its running maximum in \(d\), with value zero at \(d=0\).
+This gives a nondecreasing choice of \(V\). Define
+\begin{equation}\label{eq:weights}
+ W(t)=\frac{\binom ak V(n-k,b,t)+\binom bk V(n-k,a,t)}{\binom nk},
+ \qquad w_t=W(t)-W(t-1).
+\end{equation}
+\begin{lemma}\label{lem:pivot}
+Under the counterexample hypothesis,
+\(\displaystyle\Prob(Z=1)\le\sum_{t=1}^{T} w_tN_t\).
+\end{lemma}
+\begin{proof}
+If \(e\) is the unique monochromatic edge, flipping its chosen vertex
+destroys \(e\). The resulting coloring, balanced or otherwise, must have a
+monochromatic edge \(f\). It meets \(e\) exactly at the flipped vertex, and
+its petal lay entirely in the opposite class before the flip. A candidate petal lying wholly in
+the original color would already have supplied another monochromatic edge. Conditional on \(e\) having a
+specified color, the opposite class is a uniform subset outside \(e\).
+Summing over the two colors bounds the probability for this edge by
+\(W(t_e)\). Summing over the possible sole edges and expanding
+\(W(t_e)=\sum_{t\le t_e}w_t\) gives the claim.
+\end{proof}
+
+\section{Disjointness in the links}\label{sec:links}
+For a vertex \(x\) of degree \(d\), remove \(x\) from each incident edge to
+form its link. If \(x\in e\), then \(d_{ex}\) is the number of link members
+disjoint from \(e\smallsetminus\{x\}\). Let \(s(d,t)\) be the following upper
+bound on the number of members with at least \(t\) disjoint neighbors,
+where \(h=\lfloor(n-1)/(k-1)\rfloor\) and \(t\ge1\).
+
+\begin{lemma}\label{lem:link}
+Set \(s(d,t)=0\) for \(d\le t\). Otherwise take the largest nonnegative
+integer \(u\) satisfying
+\begin{equation}\label{eq:caro}
+ u\le d,\qquad ut\le (h-1)d(d-t).
+\end{equation}
+In taking this maximum impose also the applicable additional condition.
+\begin{align}
+ \binom{n-1-u(k-1)}{k-1}&\ge d-u &&(d-t=1),\label{eq:near1}\\
+ \floor{u/2}k+(u\bmod 2)(k-1)&\le n-1 &&(d-t=2).\label{eq:near2}
+\end{align}
+Then at most \(s(d,t)\) link members have \(t\) or more disjoint neighbors.
+\end{lemma}
+\begin{proof}
+In the intersection graph of the link, \(u\) such vertices have degree at
+most \(d-1-t\). In a uniform vertex order the vertices preceding all their
+neighbors form an independent set. Its expected size is the sum of
+\(1/(1+\deg v)\) over the graph, the random-ordering proof of the
+Caro--Wei bound. An independent set consists of disjoint \((k-1)\)-sets
+and has size at most \(h\). Hence \(u/(d-t)+(d-u)/d\le h\), which gives
+\eqref{eq:caro}. For \(d-t=1\) the \(u\) petals are isolated in the
+intersection graph. All other petals lie outside their union, giving
+\eqref{eq:near1}. For \(d-t=2\) the subgraph on the \(u\) vertices is a
+matching together with isolated vertices. Two distinct intersecting
+\((k-1)\)-sets occupy at least \(k\) points. Different components use
+disjoint points. The indicated number in \eqref{eq:near2} is a lower bound
+on the space needed, even if there are fewer than \(\lfloor u/2\rfloor\)
+matched pairs.
+\end{proof}
+
+\subsection{A common degree sum across thresholds}
+Write \(D=kM\). Every edge counted by \(N_t\) contributes one qualifying
+incidence at each of its \(k\) vertices. Therefore
+\begin{equation}\label{eq:charge}
+ kN_t\le\sum_x s(d_x,t).
+\end{equation}
+It uses only vertices of degree at least \(t+1\). Their number is at most
+\(H_t=n\) for \(t<d_0\), and otherwise at most
+\[
+ H_t=\min\{n,\floor{(D-nd_0)/(t+1-d_0)}\}.
+\]
+Indeed each such vertex uses at least \(t+1-d_0\) of the degree sum above
+the guaranteed minimum. This also gives the three bounds
+\[
+ N_t\le M,\qquad N_t\le\binom{H_t}{k},\qquad
+ kN_t\le D-(n-H_t)d_0 .
+\]
+
+Here is the rounding convention used to apply \eqref{eq:charge}.
+For an integer interval \(I\), a table \(g:I\to\mathbb Z\) and \(u\)
+degrees in \(I\) having total \(S\), let
+\(\roof(g;I,u,S)=\lfloor u\,\widehat g(S/u)\rfloor\), where
+\(\widehat g\) is the upper concave envelope of the points \((d,g(d))\).
+For \(u=S=0\) set this value to zero. We have
+\begin{equation}\label{eq:hull}
+ \sum_{i=1}^u g(d_i)\le\roof(g;I,u,S).
+\end{equation}
+Indeed their average point belongs to the convex hull. Its upper boundary
+is made of segments between integer abscissae. At endpoints \(a<b\)
+bracketing \(S/u\), the value before flooring is
+\(((bu-S)g(a)+(S-au)g(b))/(b-a)\), with \(ug(a)\) at a single abscissa.
+This describes an exact integer computation.
+
+Use \(I=\range{d_0}{\min(M,D-(n-1)d_0)}\). Define the integer cap
+\[
+ K_t=\min\left\{M,\binom{H_t}k,\floor{\frac{D-(n-H_t)d_0}{k}},
+                 \floor{\frac{\roof(s(\cdot,t);I,n,D)}k}\right\}.
+\]
+A fixed degree sequence must work for all thresholds. To
+retain this constraint, take a common denominator \(\lambda\) of the
+\(w_t\) and set \(\omega_t=\lambda w_t\). For a suffix starting at
+\(j\in\range1{T+1}\), put \(G_j(d)=\sum_{t=j}^T\omega_t s(d,t)\). Then
+\begin{equation}\label{eq:suffix}
+ \lambda\sum_t w_t N_t
+ \le \sum_{t<j}\omega_t K_t+
+ \floor{\roof(G_j;I,n,D)/k}.
+\end{equation}
+This follows by summing \eqref{eq:charge} over the suffix and using
+\eqref{eq:hull}. The quantity on the left is integral. We use the smallest
+right-hand side over \(j\), including the empty suffix.
+
+\subsection{Conditioning on the minimum degree}
+Suppose the actual minimum degree is \(p\) and exactly \(L\) vertices
+have this degree. Put \(H=n-L\), \(D'=D-Lp\). The feasible ranges are
+\[
+ d_0\le p\le\floor{D/n},\qquad 1\le L\le n,\qquad
+ H(p+1)\le D'\le HM.
+\]
+For \(H>0\) the higher degrees lie in
+\(I'=\range{p+1}{\min(M,D'-(H-1)(p+1))}\).
+If \(t\ge p\), an edge counted by \(N_t\) avoids all \(L\) vertices.
+Pair coverage gives two further restrictions. A mixed edge covers at most
+\(\lfloor k^2/4\rfloor\) low--high pairs, since \(i(k-i)\le k^2/4\).
+At a particular high vertex, at least \(\lceil L/(k-1)\rceil\)
+incident edges are needed to reach the low group. Thus for \(t\ge p\) use
+\begin{align}
+ K'_t&=\min\{K_t,\cbin Hk,M-\ceil{LH/\lfloor k^2/4\rfloor}\},\notag\\
+ s'(d,t)&=\min\{s(d,t),d-\ceil{L/(k-1)}\}
+       \quad(d\in I').\label{eq:cross}
+\end{align}
+For \(t<p\) use \(K'_t=K_t\) and \(s'(d,t)=s(d,t)\).
+In \eqref{eq:suffix} replace the prefix caps by \(K'_t\) and the numerator
+of the suffix term by
+\[
+ LG_j(p)+\roof(G'_j;I',H,D'),\qquad
+ G'_j(d)=\sum_{t=j}^T\omega_t s'(d,t).
+\]
+For \(H=0\) the envelope term is zero. This bounds the charge separately
+on the two classes by \eqref{eq:charge} and \eqref{eq:cross}. Minimize over
+\(j\) for each \((p,L)\), maximize over the feasible pairs, and intersect
+with the unconditional bound. The maximization allows every possible
+degree sequence.
+
+\subsection{A Turán bound on the entire link}
+A petal cannot have many disjoint neighbors at every threshold unless the
+whole link contains many disjoint pairs. This matters in two of the
+seven-uniform calculations.
+\begin{lemma}\label{lem:turan}
+For a link of size \(d\), let \(z_1,\ldots,z_d\) be its disjointness
+degrees. Writing \(d=hq+r\), \(0\le r<h\), we have
+\[
+ \sum_i z_i\le B(d)=d^2-(h-r)q^2-r(q+1)^2 .
+\]
+\end{lemma}
+\begin{proof}
+The disjointness graph has clique number at most \(h\). For completeness,
+write \(T_s(d)\) for the edge count of the complete \(s\)-partite graph
+with balanced parts, allowing empty parts. Among \(s\)-partite graphs
+this is maximal, since moving a vertex from a largest part to a part smaller
+by at least two reduces the sum of the squared part sizes. In particular
+\(T_s(d)\) is nondecreasing in \(s\). Induct on \(d\), the empty graph
+being immediate. Remove a maximum clique of size \(s\le h\). Each
+exterior vertex meets at most \(s-1\) clique vertices, and by induction
+the remainder has at most \(T_s(d-s)\) edges. Restoring the clique adds at
+most \(\binom s2+(s-1)(d-s)\), exactly the increment from \(T_s(d-s)\) to
+\(T_s(d)\) obtained by adding one vertex to each part. Thus the edge count
+is at most \(T_h(d)\). Doubling and substituting the balanced part sizes
+gives \(B(d)\).
+\end{proof}
+
+For a suffix \(j\), put \(u=\min(T,d-1)\) and
+\(g_j(z)=\sum_{j\le t\le z}\omega_t\) on \(\range0u\). The \(d\)
+truncated degrees \(\min(u,z_i)\) sum to at most \(S=\min(B(d),du)\).
+The upper hull of a nondecreasing table has no negative slope, since
+its final ordinate is maximal and its slopes are nonincreasing. Thus
+\(\roof(g_j;\range0u,d,S)\) bounds their total suffix charge. At each
+degree take the smaller of this bound and \(G_j(d)\) or \(G'_j(d)\), as
+appropriate, before applying the envelope across vertex degrees. This
+order retains both restrictions on the same link.
+
+\section{Four-set petals at uniformity five}\label{sec:petals}
+For \(k=5\) and \(M=34\), a minimum pivot has at most six petals, all
+four-sets. With one petal, the probability needed in \eqref{eq:weights}
+is \(\binom b4/\binom N4\). With two disjoint petals, a coloring with one
+entirely opposite and one entirely the same color would be counted by the
+one-sided bound, although it cannot have \(e\) as its sole monochromatic
+edge. We count the two colors together.
+
+\subsection{Incidence types and their moments}
+Label \(r\) petals temporarily by \([r]\). A point in their union is
+specified, up to permutations of points, by its nonempty membership mask
+\(S\subseteq[r]\). Its multiplicity \(a_S\) satisfies
+\(\sum_{S\ni i}a_S=4\) for every \(i\). To generate every type, start with
+the empty family and add the next four-set. Choose from each existing mask
+\(S\) an integer \(0\le b_S\le a_S\) with \(\sum b_S\le4\). Move these
+\(b_S\) points to mask \(S\cup\{r\}\) and fill the new set with
+\(4-\sum b_S\) private points. Discard repeated petals and identify
+permutations of \([r]\). Deleting a designated petal reverses such a step
+after its private points are removed. Induction gives exhaustive generation,
+and equality of multiplicity vectors up to a label permutation is exactly
+isomorphism.
+
+The numbers of resulting types are
+\[
+\begin{array}{c|rrrrr}
+r&1&2&3&4&5\\ \hline
+\text{types}&1&4&25&278&5532 .
+\end{array}
+\]
+There is a separate mass check on this census. For a type \(F\) with
+union size \(u\), its vertex automorphism group has order
+\[
+ |\operatorname{Aut}(F)|=
+ |\{\pi\in S_r: a_{\pi(S)}=a_S\text{ for every }S\}|
+ \prod_S a_S! .
+\]
+Indeed an edge permutation preserving the multiplicities allows an
+arbitrary bijection on each corresponding row class. Since all edges are
+distinct, a vertex permutation induces a unique edge permutation. Counting
+injections of the union into \(4r\) points therefore gives, with
+\((z)_u=z(z-1)\cdots(z-u+1)\),
+\begin{equation}\label{eq:mass}
+ \sum_F (4r)_u/|\operatorname{Aut}(F)|=\binom{\binom{4r}4}{r}.
+\end{equation}
+Both sides are evaluated as integers for every \(r\le5\).
+
+For a type that fits on \(N\) points, let \(X,Y\) count its petals wholly
+inside and wholly outside the sampled \(b\)-set. For disjoint label sets
+\(I,J\) write \(A_I,A_J\) for the unions of their petals. Define
+\[
+ m_{ij}=\sum_{\substack{|I|=i,\ |J|=j\\ I\cap J=\varnothing,\ A_I\cap A_J=\varnothing}}
+      \binom{N-|A_I|-|A_J|}{b-|A_I|}.
+\]
+Choosing the \(b\)-set to contain \(A_I\) and avoid \(A_J\) gives
+\(m_{ij}=\binom Nb\E[\binom Xi\binom Yj]\). For a score \(f\) on
+\(x+y\le r\), set
+\begin{align}
+ c_{ij}(f)&=\sum_{x=0}^i\sum_{y=0}^j
+   (-1)^{i+j-x-y}\binom ix\binom jy f(x,y),\notag\\
+ \E f(X,Y)&=\binom Nb^{-1}\sum_{i+j\le r}c_{ij}(f)m_{ij}.\label{eq:moments}
+\end{align}
+To verify the inversion, expand \(\sum_{i,j}\binom Xi\binom Yj c_{ij}\).
+The coefficient of \(f(x,y)\) is the product of two alternating binomial
+sums, each zero unless its index is \(X\) or \(Y\), respectively, and
+then one. Applying \eqref{eq:moments} to
+\(f(x,y)=\ind_{\{x>0,\,y=0\}}\) and maximizing over fitting types gives
+the exact local maximum for \(r\le5\).
+
+\subsection{Deleting one of six petals}
+Enumerating the sixth petal can be avoided. A score \(g\) on five-petal
+outcomes gives an upper bound for six petals whenever
+\begin{equation}\label{eq:delete}
+ xg(x-1,y)+yg(x,y-1)+(6-x-y)g(x,y)\ge6\ind_{\{x>0,\,y=0\}}
+ \quad(x+y\le6).
+\end{equation}
+Indeed the left side divided by six is the expected score after deleting
+a uniformly chosen petal from a fixed coloring. Taking expectations shows
+that the maximum five-petal expectation bounds the six-petal event.
+For each of the six scores in Table~\ref{tab:scores} take the maximum of
+\eqref{eq:moments} over all five-petal types that fit, then use the smallest of
+these six maxima. Linear programming suggested the scores. Their validity
+uses only the integer comparisons in \eqref{eq:delete} and exact rational
+evaluation of \eqref{eq:moments}. No optimality assertion or floating-point
+solver enters any acceptance inequality.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Five-petal deletion scores. Each entry is \(10^6g(x,y)\), and
+each column satisfies \eqref{eq:delete}.}\label{tab:scores}
+\smallskip
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+\((x,y)\)&\(g_1\)&\(g_2\)&\(g_3\)&\(g_4\)&\(g_5\)&\(g_6\)\\
+\midrule
+\((0,0)\)&\(0\)&\(0\)&\(0\)&\(0\)&\(0\)&\(0\)\\
+\((0,1)\)&\(0\)&\(0\)&\(2520199\)&\(352332\)&\(0\)&\(1787827\)\\
+\((1,0)\)&\(1200000\)&\(1200000\)&\(1200000\)&\(1200000\)&\(1200000\)&\(1200000\)\\
+\((0,2)\)&\(3000000\)&\(0\)&\(3000000\)&\(1500000\)&\(0\)&\(-893913\)\\
+\((1,1)\)&\(-300000\)&\(-300000\)&\(-930049\)&\(-388082\)&\(-300000\)&\(-746956\)\\
+\((2,0)\)&\(900000\)&\(900000\)&\(900000\)&\(900000\)&\(900000\)&\(900000\)\\
+\((0,3)\)&\(3000000\)&\(3000000\)&\(3000000\)&\(-1500000\)&\(3000000\)&\(3000000\)\\
+\((1,2)\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(200000\)&\(3000000\)\\
+\((2,1)\)&\(-100000\)&\(107500\)&\(320034\)&\(-41278\)&\(-100000\)&\(197972\)\\
+\((3,0)\)&\(1100000\)&\(1100000\)&\(1100000\)&\(1919490\)&\(1100000\)&\(1100000\)\\
+\((0,4)\)&\(3000000\)&\(3000000\)&\(0\)&\(3000000\)&\(3000000\)&\(3000000\)\\
+\((1,3)\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)\\
+\((2,2)\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)\\
+\((3,1)\)&\(-400000\)&\(3000000\)&\(-1030049\)&\(-897827\)&\(3000000\)&\(-846956\)\\
+\((4,0)\)&\(3000000\)&\(2954386\)&\(2686147\)&\(2971845\)&\(1000000\)&\(2133334\)\\
+\((0,5)\)&\(0\)&\(0\)&\(0\)&\(0\)&\(0\)&\(0\)\\
+\((1,4)\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)\\
+\((2,3)\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)\\
+\((3,2)\)&\(3000000\)&\(3000000\)&\(3000000\)&\(-1500000\)&\(3000000\)&\(3000000\)\\
+\((4,1)\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)&\(3000000\)\\
+\((5,0)\)&\(1000000\)&\(1000000\)&\(2903918\)&\(1000000\)&\(1000000\)&\(1000000\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the tight order \(n=23\), the two sample sizes on the \(18\) exterior
+points give the following values before taking the minimum with \(U_1\)
+and the running maximum in \(r\).
+\[
+\begin{array}{c|cccccc}
+ b\backslash r&1&2&3&4&5&6\\[2pt] \hline\noalign{\vskip 3pt}
+ 11 &\dfrac{11}{102}&\dfrac{363}{1768}&\dfrac{519}{1768}&\dfrac{2971}{7956}
+    &\dfrac{3547}{7956}&\dfrac{8141}{15912}\\[7pt]
+ 12 &\dfrac{11}{68}&\dfrac{951}{3094}&\dfrac{1165}{2652}&\dfrac{866}{1547}
+    &\dfrac{573}{884}&\dfrac{3422}{4641}
+\end{array}
+\]
+Direct enumeration of both slices reproduces these values.
+
+\clearpage
+\section{Extending a coloring across a partition}\label{sec:partition}
+Suppose \(n-1=d\ell=2b\), where \(\ell=k-1\), and a vertex \(x\) has
+degree \(d\). Its \(d\) link petals cover all other vertices, so they
+partition them. Choose \(b\) red vertices outside \(x\). Write \(A\) for
+the event that there is both a wholly red block and a wholly blue block.
+These are exactly the cuts in which neither color at \(x\) works.
+There are \(M'=M-d\) exterior edges.
+
+For an exterior edge \(e\), let \(u_i\) be its occupancy of block \(i\).
+Put \(Q_{\symbfit{u}}=\Prob(e\text{ red},A^c)\). For \(u_j>0\), let
+\(J_{\symbfit{u},j}\) be the probability of the same event with \(A\)
+holding \emph{after} a specified point of \(e\) in block \(j\) is flipped.
+Set \(P_k=\binom bk/\binom{n-1}{k}\) and \(t'=\lfloor(M'-1)/k\rfloor\).
+
+\begin{lemma}\label{lem:extend}
+For a hypergraph without Property B the partition above implies
+\begin{equation}\label{eq:partition}
+ 1\le \Prob(A)+M'\max_{\symbfit{u}}
+ \bigl(Q_{\symbfit{u}}+P_k U_1(n-1-k,b,\ell,t')
+                  +\max_{j:u_j>0}J_{\symbfit{u},j}\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On \(A^c\) any proper exterior coloring extends, so the exterior
+monochromatic count \(Z'\) is at least one. The capped identity on \(A^c\)
+gives
+\[
+ 2\Prob(A^c)\le \E[Z'\ind_{A^c}]+\Prob(Z'=1,A^c).
+\]
+An edge of profile \(\symbfit{u}\) contributes \(2Q_{\symbfit{u}}\)
+to the first term by color symmetry. For the second, choose in each edge a
+pivot minimizing its number of exterior candidates. There are at most
+\(t'\) candidates. If \(e\) is the unique exterior defect and the flip
+does not create an exterior defect, then the new coloring must satisfy
+\(A\), since otherwise it extends across \(x\). Conditional on a red \(e\),
+the probability of an all-blue candidate is at most
+\(U_1(n-1-k,b,\ell,t')\). The other alternative costs at most
+\(\max_j J_{\symbfit{u},j}\) unconditionally. Sum the two alternatives
+over both colors and all \(M'\) exterior edges and divide by two.
+\end{proof}
+
+Here are explicit counts for \eqref{eq:partition}. For every sorted vector
+\(0\le u_1\le\cdots\le u_d\le\ell\) with \(\sum_i u_i=k\), sum over
+\(u_i\le r_i\le\ell\), \(\sum_i r_i=b\), with weight
+\[
+ \frac{\prod_{i=1}^d\binom{\ell-u_i}{r_i-u_i}}{\binom{2b}{b}}.
+\]
+Let \(C(\symbfit{r})\) mean that both \(0\) and \(\ell\) occur among
+its entries. The weight summed over \(\neg C(\symbfit{r})\) gives
+\(Q_{\symbfit{u}}\). Requiring also
+\(C(\symbfit{r}-\symbfit{e}_j)\) gives \(J_{\symbfit{u},j}\),
+where \(\symbfit{e}_j\) is a coordinate unit vector. The same formula
+with all \(u_i=0\), summed over \(C(\symbfit{r})\), gives \(\Prob(A)\).
+These sums may be evaluated one block at a time, keeping the red total
+and the indicators for empty and full blocks before and after the flip.
+
+For \((k,M,n)=(5,34,25)\), all degrees are at least six and their sum
+is \(170<25\cdot7\). A degree-six vertex supplies the partition. For
+\((7,139,67)\), either a degree-eleven vertex supplies it or all degrees
+are at least twelve. The partition counts are
+\[
+\begin{array}{c|rrrr|cc}
+ (k,n)&d&b&M'&t'&\Prob(A)&\text{right side of \eqref{eq:partition}}\\[2pt] \hline\noalign{\vskip 3pt}
+ (5,25)&6&12&28&5&\dfrac{83255}{676039}&\dfrac{91300}{96577}\\[7pt]
+ (7,67)&11&33&128&18&\dfrac{9667410266693168}{360971421700813287}
+ &\dfrac{151859666389590606576}{152209616150509602685}
+\end{array}
+\]
+Both right sides are strictly below one. In the remaining case \(k=7\),
+\(n=67\), imposing \(d_0=12\) in Section~\ref{sec:links} gives the upper
+bound
+\[
+ \frac{34130492983526652278350141667010222293}
+      {34247134040415272868962528622964800000}<1
+\]
+for the right side of \eqref{eq:capped} divided by two.
+
+\section{The finite inequalities}\label{sec:finite}
+For each order, let \(C_{k,n}\) denote the upper bound being tested against
+one. On an ordinary balanced cut, take the smaller of the right side of
+\eqref{eq:first} and the right side of \eqref{eq:capped} divided by two,
+using Lemma~\ref{lem:pivot}. The first inequality alone suffices whenever
+its right side is already below one, in which case use that value for
+\(C_{k,n}\). Table~\ref{tab:orders} specifies the remaining choices.
+The balanced-cut rows use \(V=U_1\) and \eqref{eq:suffix}. Each minimum-degree
+row also conditions on \((p,L)\). The four-set and Turán rows use that
+conditioning together with the indicated refinement. At \(n=67\)
+use the larger bound from the two minimum-degree alternatives.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exhaustion of the pair-covered orders. The last column is
+\(\max_n\lceil 10^6 C_{k,n}\rceil\) over the orders in that row.}\label{tab:orders}
+\smallskip
+\begin{tabular}{@{}r l l rr@{}}
+\toprule
+\(k\)&Test&Orders \(n\)&Maximizer&Ceiling\\ \midrule
+5&Balanced cut&\(9\)--\(20\)&20&988803\\
+ &Four-set census&\(21\)--\(24\)&23&997883\\
+ &Partition&\(25\)&25&945360\\[2pt]
+6&Balanced cut&\(11\)--\(36,38,40,42,44,45\)&40&998315\\
+ &Minimum degree&\(37,39,41,43\)&41&998659\\[2pt]
+7&Balanced cut&\(13\)--\(56,58,68,72,74\)&68&999917\\
+ &Minimum degree&\(57,59\)--\(64,66,69\)--\(71,73\)&61&999163\\
+ &Turán link&\(65\)&65&999812\\
+ &Partition or degree \(\ge12\)&\(67\)&67&997701\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For fixed \(k,M,n\), first tabulate \eqref{eq:sampling} by increasing
+\(N\). Form the weights \eqref{eq:weights}, clear their denominators, and
+tabulate \(s(d,t)\) from \eqref{eq:caro}--\eqref{eq:near2} for the
+allowed degrees. For each suffix take the envelope in \eqref{eq:suffix},
+using \eqref{eq:cross} in the conditioned rows. Removing intermediate
+collinear abscissae leaves an envelope unchanged. In particular, for
+\(d\ge2T+2\) we have \(s(d,t)=d\) for every \(t\le T\), and the conditioned
+cap is then \(d-\lceil L/(k-1)\rceil\) when \(t\ge p\). Since \(h\ge2\),
+every vertex of the balanced complete \(h\)-partite graph has degree at
+least \(\lfloor d/2\rfloor\ge T\). Thus the Turán charge there allows all
+\(d\) petals to reach \(T\), and the degree tables are affine on this tail.
+
+For example, the four consecutive five-uniform census rows, in increasing
+order of \(n\), give
+\[
+ \frac{50929}{51870},\qquad
+ \frac{345805}{352716},\qquad
+ \frac{2698431}{2704156},\qquad
+ \frac{33592420653}{33801950000}.
+\]
+All ceilings in Table~\ref{tab:orders} are integer ceilings of fractions.
+The companion program evaluates these recurrences, checks the census mass
+\eqref{eq:mass}, verifies every deletion inequality, and compares every
+order with one. A separate direct enumeration on the \(18\)-point slices
+checks \eqref{eq:moments} at the tight five-uniform order.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:quot} reduces a counterexample to one of the orders in
+Table~\ref{tab:orders}. In each case Lemmas~\ref{lem:sampling}
+and~\ref{lem:pivot}, or Lemma~\ref{lem:extend} in the partition case,
+require \(1\le C_{k,n}\). Every entry in the last column is strictly less
+than \(10^6\).
+\end{proof}
+
+\section{The cyclic exclusion}\label{sec:cyclic}
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic}]
+Identify the vertices with \(\mathbb Z/n\mathbb Z\) so that the given
+cycle is translation by one. The stabilizer of a five-set acts freely
+on its points and hence has order dividing five. A full orbit has length
+\(n\). If \(5\mid n\), there is also exactly one short orbit, consisting
+of the \(n/5\) cosets of the subgroup of order five. Indeed any five-set
+invariant under that subgroup is one of its cosets.
+
+For \(n\le8\) both color classes can be chosen to have size at most four.
+For \(9\le n\le12\) the expected number of monochromatic edges in a
+balanced coloring is at most
+\[
+ 50\,\frac{\binom{\lfloor n/2\rfloor}{5}+\binom{\lceil n/2\rceil}{5}}
+              {\binom n5}<1.
+\]
+For \(n>50\) every admissible family is contained in the short matching
+when it exists, and is empty otherwise. A matching has a proper coloring.
+
+It remains to consider \(\range{13}{50}\). Put \(q=\lfloor50/n\rfloor\)
+and let \(s=n/5\) if a short orbit exists and \(s=0\) otherwise. There are
+\(f=(\binom n5-s)/n\) full orbits. If \(qn+s\le50\), the maximal choices
+are \(q\) full orbits together with the short one when present. If
+\(qn+s>50\), they are either \(q\) full orbits alone or \(q-1\) with the
+short orbit. In the latter case \((q-1)n+s\le50\).
+Thus the number of maximal families is
+\begin{equation}\label{eq:cyclic}
+ \binom fq+\ind_{\{qn+s>50\}}\binom f{q-1}.
+\end{equation}
+For example, at \(n=25\) there are \(2125\) full orbits and one orbit of
+five disjoint edges, giving \(\binom{2125}2+2125=2\,258\,875\) families.
+
+For the coloring check, generate all five-sets
+containing zero. Whenever a new representative occurs, list its translates
+and mark those containing zero. This gives every orbit once, since some
+translate of any edge contains zero. For each order generate \(192\)
+balanced cuts by sampling without replacement within each cut, with
+pseudorandom seed \(901+n\). For each orbit \(O\), record the indices
+\[
+ I(O)=\{i:0<|R_i\cap e|<5\text{ for all }e\in O\}.
+\]
+For every maximal choice above, the intersection of the corresponding
+\(I(O)\) is nonempty. The finite check computes this intersection for
+each family, or tests cuts until it finds such an index for a single
+full orbit with its prescribed short-orbit choice. It also checks the
+number of families against \eqref{eq:cyclic} at each order. The sum is
+\(12\,460\,935\). A successful intersection supplies an explicit
+witness for its family. Every subfamily inherits a
+proper coloring of a maximal family.
+\end{proof}
+
+\section{Shared cores and the asymptotic lower bound}
+Erdős's probabilistic bounds \cite{erdos63,erdos64} place \(m(k)\)
+between \(2^{k-1}\) and \(O(k^2 2^k)\). The lower bound follows by a
+fair independent coloring. For the upper bound, take even \(n\asymp k^2\).
+The monochromatic probability of a uniform edge in a fixed coloring is
+minimized by a balanced cut, by discrete convexity of \(\binom xk\).
+There it equals \(2\binom{n/2}{k}/\binom nk=\Theta(2^{-k})\), by the
+product formula. With \(Ck^2 2^k\) independent edges for sufficiently
+large \(C\), the expected number of proper colorings is less than one.
+Discarding repeated edges preserves the obstruction. Beck \cite{beck} improved the lower bound
+by a power of \(k\). Radhakrishnan and Srinivasan \cite{rs} obtained
+\(\Omega(2^k\sqrt{k/\log k})\) by delayed recoloring. Cherkashin and Kozik
+\cite{ck} recovered this order using Pluhár's random greedy coloring
+\cite{pluhar}. We describe the limitation of a particular refinement of
+these estimates.
+
+Give the vertices independent uniform arrival times in \([0,1]\). Color a
+vertex blue unless doing so completes an all-blue edge, in which case
+color it red. If an edge \(e\) ends all red, its first vertex is last in
+an otherwise blue witness edge meeting \(e\) only there. At joining time
+\(x\) the necessary order constraints on the other points have probability
+\(x^{k-1}(1-x)^{k-1}\). Set \(L=(1-p)/2\), \(U=(1+p)/2\), and let \(D_1\)
+count ordered pairs of edges meeting in one point. For \(x<L\) a whole
+witness arrives before \(L\), and for \(x>U\) a whole host arrives after \(U\).
+A union bound over edges in these two tails and ordered pairs in the
+central interval bounds the failure probability by the following expression \cite[Section~2]{grill}.
+\begin{equation}\label{eq:window}
+ F(p)=q(1-p)^k+\frac{D_1}{4^{k-1}}J_k(p),\qquad
+ q=\frac{M}{2^{k-1}},\qquad J_k(p)=\int_0^p(1-u^2)^{k-1}\,du .
+\end{equation}
+The last expression follows by the substitution \(u=2x-1\) and symmetry.
+In the delayed-recoloring analysis, the proof of Claim~2.4 in \cite{rs}
+bounds an oriented blame event of a specified color by
+\(2^{1-2k}p\int_0^1(1-p^2t^2)^{k-1}\,dt=2^{1-2k}J_k(p)\).
+Summing the two colors gives the same one-pair integral.
+
+The scalar relaxation \(D_1=M(M-1)\) already exhibits the logarithm.
+Put \(A=D_1/4^{k-1}\). Differentiation gives
+\(F'(p)=(1-p)^{k-1}[A(1+p)^{k-1}-qk]\). At
+\(q\sim c\sqrt{k/\log k}\) with fixed \(c>0\), the minimum is interior
+for large \(k\), and
+\[
+ p_*=(qk/A)^{1/(k-1)}-1\sim\frac{\log k}{2k}.
+\]
+Here \(A\sim q^2\), \(kp_*^2=o(1)\), and \(J_k(p_*)\sim p_*\).
+The first term of \eqref{eq:window} is asymptotic to \(A/k=o(1)\),
+using \((1-p_*)^k\sim(1+p_*)^{-(k-1)}\).
+The second tends to \(c^2/2\). Since \(F(p)\) is nondecreasing in \(M\)
+for fixed \(p\), even its optimized scalar bound gives only the known order of growth. An incidence
+estimate or a different event bound could change the conclusion.
+
+To see the role of overlap, prescribe the first two vertices \(u,v\)
+of a red host, in that order, and two witnesses. Let \(s\) be the number
+of common off-host points of their \((k-1)\)-petals. The probability of
+the necessary \emph{order} event with the first time in \([L,U]\) is
+\begin{equation}\label{eq:two}
+ P_s(L,U)=\int_L^U x^{k-1}\int_x^1
+       y^{k-1-s}(1-y)^{k-2}\,dy\,dx .
+\end{equation}
+The first petal must arrive before \(x\), the \(k-1-s\) new points of
+the second before \(y\), and the other \(k-2\) host vertices after \(y\).
+Additional edges can affect the actual colors. On the full interval,
+reversing integration gives \(P_s(0,1)=\mathrm{B}(2k-s,k-1)/k\), with
+\(\mathrm{B}\) the beta integral. At \(s=k-1\) the inner integral in
+\eqref{eq:two} is \((1-x)^{k-1}/(k-1)\). The factor \(1/(k-1)\) relative
+to a single witness pays exactly for naming the second host vertex.
+Summing over its possible names recovers the entire one-witness cost.
+
+\begin{proposition}\label{prop:core}
+Let \(S\) be a \((k-1)\)-set disjoint from a \(k\)-set \(e\), and take
+the edges \(e\) and \(S\cup\{v\}\) for all \(v\in e\). In the greedy
+coloring the probability that \(e\) ends all red is
+\(1/\binom{2k-1}{k-1}\). Conditional on its first vertex being forced
+red, every remaining vertex of \(e\) is forced red with probability one.
+\end{proposition}
+\begin{proof}
+If some point of \(S\) is still absent at the first host arrival, that
+host vertex completes no edge and turns blue. If \(S\) is already present,
+all its points are blue, and each successive host vertex completes its
+own blue witness unless colored red. The favorable orders put all of
+\(S\) before all of \(e\), giving the stated probability.
+\end{proof}
+
+The witnesses in Proposition~\ref{prop:core} are distinct. In the
+independent initial coloring of delayed recoloring, the same example
+also shows what happens to the color cost. Given that two named pivots
+are initially blue, their two witness edges are both initially blue
+exactly when \(S\) is blue, a single event of probability \(2^{-(k-1)}\).
+Eligibility and delay requirements in that algorithm remain separate.
+Distinct witness identities supply no general product bound for the
+shared petal. Whether one can improve the general asymptotic lower bound,
+or exploit a global restriction on how many hosts can use such overlaps,
+remains open.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{agarwal} A. Agarwal,
+\href{https://doi.org/10.5281/zenodo.22070117}{An exact locked-permutation
+certificate for Property B: \(m(5)\ge33\)}. Zenodo, August 2026.
+
+\bibitem{aglave} S. Aglave, V. A. Amarnath, S. Shannigrahi and S. Singh,
+\href{https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf}{Improved
+bounds for uniform hypergraphs without property B}.
+\emph{Australas. J. Combin.} \textbf{76} (2020), no.~1, 73--86.
+
+\bibitem{beck} J. Beck,
+\href{https://doi.org/10.1016/0012-365X(78)90191-7}{On 3-chromatic
+hypergraphs}. \emph{Discrete Math.} \textbf{24} (1978), no.~2, 127--137.
+
+\bibitem{ck} D. D. Cherkashin and J. Kozik,
+\href{https://doi.org/10.1002/rsa.20556}{A note on random greedy coloring
+of uniform hypergraphs}. \emph{Random Structures Algorithms}
+\textbf{47} (2015), no.~3, 407--413.
+
+\bibitem{erdos63} P. Erdős,
+\href{https://users.renyi.hu/~p_erdos/1963-06.pdf}{On a combinatorial
+problem}. \emph{Nordisk Mat. Tidskr.} \textbf{11} (1963), 5--10, 40.
+
+\bibitem{erdos64} P. Erdős,
+\href{https://doi.org/10.1007/BF01897152}{On a combinatorial problem. II}.
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{15} (1964), nos.~3--4, 445--447.
+
+\bibitem{goldberg} M. K. Goldberg and H. C. Russell,
+\href{https://combinatorialpress.com/ars-articles/volume-039-ars-articles/toward-computing-m4/}{Toward computing \(m(4)\)}.
+\emph{Ars Combin.} \textbf{39} (1995), 139--148.
+
+\bibitem{grill} K. Grill and D. Linzmayer,
+\href{https://arxiv.org/abs/2403.05674}{Improved lower bounds for
+Property B}. arXiv:2403.05674, 2024.
+
+\bibitem{iordanis} S. Iordanis,
+\href{https://doi.org/10.5281/zenodo.24813592}{Certified partial results
+for Property B at uniformity 5}. Zenodo, December 2026.
+
+\bibitem{ostergard} P. R. J. Östergård,
+\href{https://doi.org/10.1016/j.dam.2011.11.035}{On the minimum size
+of 4-uniform hypergraphs without property B}. \emph{Discrete Appl.
+Math.} \textbf{163} (2014), part~2, 199--204.
+
+\bibitem{pluhar} A. Pluhár,
+\href{https://doi.org/10.1002/rsa.20267}{Greedy colorings of uniform
+hypergraphs}. \emph{Random Structures Algorithms} \textbf{35} (2009),
+no.~2, 216--221.
+
+\bibitem{rs} J. Radhakrishnan and A. Srinivasan,
+\href{https://www.cs.umd.edu/~srin/PDF/Older/hypercol-jou.pdf}{Improved
+bounds and algorithms for hypergraph 2-coloring}.
+\emph{Random Structures Algorithms} \textbf{16} (2000), no.~1, 4--32.
+\end{thebibliography}
+\end{document}
